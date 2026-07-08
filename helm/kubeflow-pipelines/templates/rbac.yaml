@@ -1,0 +1,34 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ include "kubeflow-pipelines.fullname" . }}-runner
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "kubeflow-pipelines.labels" . | nindent 4 }}
+rules:
+  # Argo Workflows drive pipeline execution; the API server manages them.
+  - apiGroups: ["argoproj.io"]
+    resources: ["workflows", "workflows/finalizers", "workflowtemplates"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "persistentvolumeclaims"]
+    verbs: ["get", "list", "watch", "create", "delete"]
+  - apiGroups: [""]
+    resources: ["configmaps", "secrets"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "kubeflow-pipelines.fullname" . }}-runner
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "kubeflow-pipelines.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "kubeflow-pipelines.fullname" . }}-runner
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "kubeflow-pipelines.serviceAccountName" . }}
+    namespace: {{ .Values.namespace }}

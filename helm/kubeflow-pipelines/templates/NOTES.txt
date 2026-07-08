@@ -1,0 +1,17 @@
+Kubeflow Pipelines has been deployed.
+
+API server (ml-pipeline):  service {{ .Values.apiServer.name }}:{{ .Values.apiServer.service.port }} (namespace {{ .Values.namespace }})
+UI (ml-pipeline-ui):       service {{ .Values.ui.name }}:{{ .Values.ui.service.port }}
+
+Port-forward the UI locally:
+
+  kubectl -n {{ .Values.namespace }} port-forward svc/{{ .Values.ui.name }} 8080:{{ .Values.ui.service.port }}
+
+Then open http://localhost:8080 and submit a run with:
+
+  export KFP_HOST=http://localhost:8888
+  kfpctl submit
+{{- if .Values.ingress.enabled }}
+
+Ingress is enabled at: http{{ if .Values.ingress.tls.enabled }}s{{ end }}://{{ .Values.ingress.host }}
+{{- end }}

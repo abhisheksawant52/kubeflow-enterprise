@@ -1,0 +1,16 @@
+apiVersion: v2
+name: kubeflow-pipelines
+description: Helm chart for the Kubeflow Pipelines API server and ml-pipeline-ui
+type: application
+version: 0.1.0
+appVersion: "2.2.0"
+keywords:
+  - kubeflow
+  - kfp
+  - mlops
+  - pipelines
+home: https://github.com/abhisheksawant52/kubeflow-enterprise
+sources:
+  - https://github.com/abhisheksawant52/kubeflow-enterprise
+maintainers:
+  - name: Abhishek Sawant

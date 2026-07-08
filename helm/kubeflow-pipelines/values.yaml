@@ -1,0 +1,89 @@
+# Default values for the kubeflow-pipelines chart.
+
+nameOverride: ""
+fullnameOverride: ""
+
+# Namespace the Kubeflow Pipelines backend runs in. Also used by the RBAC role.
+namespace: kubeflow
+
+serviceAccount:
+  create: true
+  name: ml-pipeline
+  annotations: {}
+
+# ml-pipeline API server (KFP backend). Serves gRPC/HTTP on port 8888.
+apiServer:
+  name: ml-pipeline
+  replicaCount: 1
+  image:
+    repository: gcr.io/ml-pipeline/api-server
+    tag: "2.2.0"
+    pullPolicy: IfNotPresent
+  port: 8888
+  service:
+    type: ClusterIP
+    port: 8888
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+
+# ml-pipeline-ui frontend. Serves HTTP on port 3000, exposed on service port 80.
+ui:
+  name: ml-pipeline-ui
+  replicaCount: 1
+  image:
+    repository: gcr.io/ml-pipeline/frontend
+    tag: "2.2.0"
+    pullPolicy: IfNotPresent
+  containerPort: 3000
+  service:
+    type: ClusterIP
+    port: 80
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+# Object storage (MinIO) used for pipeline artifacts.
+objectStore:
+  host: minio-service
+  port: 9000
+  bucket: mlpipeline
+  # Credentials are supplied via an existing secret; never commit real values.
+  secretName: mlpipeline-minio-artifact
+
+# Metadata / pipeline database endpoint.
+database:
+  host: mysql
+  port: 3306
+  name: mlpipeline
+
+ingress:
+  enabled: false
+  className: nginx
+  host: pipelines.example.com
+  annotations: {}
+  tls:
+    enabled: false
+    secretName: pipelines-tls
+
+# PersistentVolumeClaim backing MinIO artifact storage.
+persistence:
+  enabled: true
+  storageClassName: ""
+  accessModes:
+    - ReadWriteOnce
+  size: 20Gi
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  fsGroup: 1000

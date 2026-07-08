@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ml-pipeline-config
+  namespace: kubeflow
+  labels:
+    app.kubernetes.io/part-of: kubeflow
+data:
+  OBJECTSTORECONFIG_HOST: "minio-service"
+  OBJECTSTORECONFIG_PORT: "9000"
+  OBJECTSTORECONFIG_BUCKETNAME: "mlpipeline"
+  OBJECTSTORECONFIG_SECURE: "false"
+  DBCONFIG_HOST: "mysql"
+  DBCONFIG_PORT: "3306"
+  DBCONFIG_DBNAME: "mlpipeline"
+  POD_NAMESPACE: "kubeflow"

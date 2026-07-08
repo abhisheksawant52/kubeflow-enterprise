@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+
+# KFP compiled pipeline packages
+*.pipeline.yaml
+training_pipeline.yaml
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Helm
+*.tgz
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

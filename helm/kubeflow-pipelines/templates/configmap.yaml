@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "kubeflow-pipelines.fullname" . }}-config
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "kubeflow-pipelines.labels" . | nindent 4 }}
+data:
+  OBJECTSTORECONFIG_HOST: {{ .Values.objectStore.host | quote }}
+  OBJECTSTORECONFIG_PORT: {{ .Values.objectStore.port | quote }}
+  OBJECTSTORECONFIG_BUCKETNAME: {{ .Values.objectStore.bucket | quote }}
+  OBJECTSTORECONFIG_SECURE: "false"
+  DBCONFIG_HOST: {{ .Values.database.host | quote }}
+  DBCONFIG_PORT: {{ .Values.database.port | quote }}
+  DBCONFIG_DBNAME: {{ .Values.database.name | quote }}
+  POD_NAMESPACE: {{ .Values.namespace | quote }}
